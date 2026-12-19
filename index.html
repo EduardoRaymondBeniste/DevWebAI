@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DevWebAI Jurídico e Gastronômico – Sites e sistemas web com IA</title>
+<meta name="claude:search" content="Página de divulgação da DevWebAI, que cria sites e sistemas web com IA (Claude Code) para escritórios de advocacia e restaurantes. Layout no estilo de documentação, com menu lateral, seções de serviços, processo, perguntas frequentes e botão de WhatsApp com mensagem pronta. Também conhecida como landing page ou site institucional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f3; --surface:#ffffff; --ink:#16212b; --muted:#546270; --line:#dcdfe0;
+  --wine:#6e1f36; --brass:#9a6d1f; --brass-soft:#f3ead8; --wine-soft:#f4e6ea; --code:#16212b; --codefg:#e8e4d8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10171d; --surface:#17212a; --ink:#e9e6dd; --muted:#9aa7b3; --line:#2a3743;
+    --wine:#e08aa3; --brass:#d9a95a; --brass-soft:#2a2418; --wine-soft:#2b1a21; --code:#0b1116; --codefg:#e8e4d8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10171d; --surface:#17212a; --ink:#e9e6dd; --muted:#9aa7b3; --line:#2a3743;
+  --wine:#e08aa3; --brass:#d9a95a; --brass-soft:#2a2418; --wine-soft:#2b1a21; --code:#0b1116; --codefg:#e8e4d8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--wine)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:21}
+.brand{font:700 18px var(--serif);color:var(--ink);text-decoration:none;letter-spacing:.2px}
+.brand span{color:var(--wine)}
+.top .sp{flex:1}
+.ver{font:400 12px var(--mono);color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:4px}
+button{font:inherit;cursor:pointer}
+.icon{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;height:36px;min-width:36px;padding:0 10px}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr) 200px;max-width:1280px;margin:0 auto}
+nav.side{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 56px);overflow:auto;padding:24px 16px 32px 20px;border-right:1px solid var(--line)}
+nav.side h4,nav.toc h4{margin:18px 0 6px;font:600 13px var(--sans);color:var(--muted)}
+nav.side h4:first-child{margin-top:0}
+nav a{display:block;padding:5px 10px;margin:1px 0;color:var(--ink);text-decoration:none;border-left:2px solid transparent;font-size:14.5px}
+nav a:hover{background:var(--wine-soft)}
+nav a.on{border-left-color:var(--wine);color:var(--wine);font-weight:600;background:var(--wine-soft)}
+main{padding:32px clamp(16px,4vw,48px) 64px;min-width:0}
+nav.toc{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));align-self:start;padding:32px 16px}
+section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line);max-width:760px}
+section:last-of-type{border-bottom:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.5px}
+h2{font-size:clamp(25px,3.4vw,32px)}
+h3{font-size:20px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:18px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--wine);background:var(--wine);color:#fff;min-height:44px}
+.btn.ghost{background:transparent;color:var(--wine)}
+:root[data-theme="dark"] .btn,@media (prefers-color-scheme:dark){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#1a0e13}}
+:root[data-theme="dark"] .btn:not(.ghost){color:#1a0e13}
+.callout{border-left:3px solid var(--brass);background:var(--brass-soft);padding:12px 16px;border-radius:0 6px 6px 0;margin:18px 0;max-width:68ch}
+.callout.law{border-left-color:var(--wine);background:var(--wine-soft)}
+.callout b{display:block;margin-bottom:2px}
+pre{background:var(--code);color:var(--codefg);padding:14px 16px;border-radius:6px;overflow-x:auto;font:400 13.5px/1.6 var(--mono);margin:16px 0}
+pre .k{color:#d9a95a}pre .c{color:#7f8c97}
+code{font:500 .9em var(--mono);background:var(--brass-soft);padding:1px 5px;border-radius:4px}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.box h3{margin-top:0}
+.box ul{margin:0;padding-left:18px}
+.box.law{border-top:3px solid var(--wine)}
+.box.food{border-top:3px solid var(--brass)}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:16px 0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff;font:600 14px/28px var(--sans);text-align:center}
+:root[data-theme="dark"] ol.steps li::before{color:#1a0e13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ol.steps li::before{color:#1a0e13}}
+ol.steps li::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:8px 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600}
+details p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#1a0e13}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{color:#1a0e13}}
+#preview{white-space:pre-wrap}
+footer{max-width:760px;color:var(--muted);font-size:14px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (max-width:1080px){.layout{grid-template-columns:240px minmax(0,1fr)}nav.toc{display:none}}
+@media (max-width:760px){
+  .layout{display:block}
+  nav.side{position:fixed;inset:calc(56px + env(safe-area-inset-top,0px)) 0 0 0;height:auto;background:var(--surface);z-index:19;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;border-right:0}
+  nav.side.open{transform:none;visibility:visible}
+  nav a{padding:10px;font-size:16px}
+  .split{grid-template-columns:1fr}
+}
+@media (min-width:761px){.menu-btn{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="icon menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="side">☰</button>
+  <a class="brand" href="#inicio">Dev<span>Web</span>AI</a>
+  <span class="ver">Jurídico e Gastronômico</span>
+  <span class="sp"></span>
+  <button class="icon" id="themeBtn" aria-label="Alternar tema claro e escuro">◐</button>
+</header>
+
+<div class="layout">
+<nav class="side" id="side" aria-label="Documentação">
+  <h4>Começando</h4>
+  <a href="#inicio">Introdução</a>
+  <a href="#sobre">Sobre a DevWebAI</a>
+  <h4>Soluções</h4>
+  <a href="#servicos">Serviços</a>
+  <a href="#juridico">Para advocacia</a>
+  <a href="#gastronomico">Para restaurantes</a>
+  <a href="#sistemas">Sistemas web</a>
+  <h4>Como funciona</h4>
+  <a href="#tecnologia">Tecnologia com IA</a>
+  <a href="#processo">Processo de trabalho</a>
+  <a href="#faq">Perguntas frequentes</a>
+  <h4>Contato</h4>
+  <a href="#contato">Falar no WhatsApp</a>
+</nav>
+
+<main>
+<section id="inicio">
+  <h1>Sites e sistemas web com IA para advocacia e restaurantes</h1>
+  <p class="lead">A DevWebAI cria sites, páginas de divulgação e sistemas web sob medida, desenvolvidos com Claude Code. Entrega rápida, código seu e foco em atrair clientes.</p>
+  <div class="btns">
+    <a class="btn wa" href="#contato">Pedir orçamento no WhatsApp</a>
+    <a class="btn ghost" href="#servicos">Ver serviços</a>
+  </div>
+  <div class="callout"><b>Para quem é esta página</b>Escritórios e advogados autônomos que querem ser encontrados na internet, e restaurantes, bares e padarias que querem mostrar cardápio e receber pedidos.</div>
+</section>
+
+<section id="sobre">
+  <h2>Sobre a DevWebAI</h2>
+  <p>A DevWebAI é uma empresa de desenvolvimento web que usa inteligência artificial no dia a dia da programação. A IA acelera a construção; a revisão, o design e as decisões continuam com uma pessoa.</p>
+  <p>Atendemos dois segmentos, porque cada um tem linguagem, regras e público próprios:</p>
+  <div class="split">
+    <div class="box law"><h3>Jurídico</h3><p>Sites sóbrios, claros e confiáveis, que explicam as áreas de atuação e facilitam o primeiro contato.</p></div>
+    <div class="box food"><h3>Gastronômico</h3><p>Sites apetitosos e rápidos no celular, com cardápio, fotos dos pratos e contato direto.</p></div>
+  </div>
+</section>
+
+<section id="servicos">
+  <h2>Serviços</h2>
+  <p>Resumo do que podemos entregar. O escopo final é combinado com você antes de começar.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Serviço</th><th>O que inclui</th><th>Indicado para</th></tr></thead>
+    <tbody>
+      <tr><td>Página única</td><td>Uma página completa com apresentação, serviços e botão de WhatsApp</td><td>Quem quer começar rápido</td></tr>
+      <tr><td>Site institucional</td><td>Várias seções ou páginas, formulário, mapa e textos otimizados para o Google</td><td>Escritórios e restaurantes</td></tr>
+      <tr><td>Sistema web</td><td>Área restrita, cadastros, painel e automações sob medida</td><td>Quem quer organizar a operação</td></tr>
+      <tr><td>Manutenção</td><td>Ajustes de conteúdo, correções e melhorias depois da entrega</td><td>Quem quer o site sempre atualizado</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="juridico">
+  <h2>Para advocacia</h2>
+  <p>O cliente de um escritório precisa sentir segurança antes de escrever. O site apresenta o profissional, as áreas de atuação e um caminho simples para o contato.</p>
+  <div class="box law"><ul>
+    <li>Apresentação do escritório e dos advogados</li>
+    <li>Áreas de atuação com explicação em linguagem simples</li>
+    <li>Botão de WhatsApp com mensagem pré-pronta sobre o caso</li>
+    <li>Blog ou artigos para aparecer nas buscas</li>
+    <li>Portal do cliente para consultar andamento de processos (opcional)</li>
+    <li>Páginas de política de privacidade conforme a LGPD</li>
+  </ul></div>
+  <div class="callout law"><b>Atenção às regras da OAB</b>A publicidade na advocacia segue o Código de Ética e Disciplina da OAB. Os textos devem ser informativos, e cabe ao advogado revisar e aprovar o conteúdo antes de publicar.</div>
+</section>
+
+<section id="gastronomico">
+  <h2>Para restaurantes</h2>
+  <p>Quem procura onde comer decide em segundos, quase sempre pelo celular. O site mostra o que você serve e leva a pessoa até a sua mesa ou ao seu pedido.</p>
+  <div class="box food"><ul>
+    <li>Cardápio digital com fotos, preços e categorias (pratos, bufê, bebidas)</li>
+    <li>Horário de funcionamento, endereço e mapa</li>
+    <li>Botão de WhatsApp para reservas e pedidos</li>
+    <li>Promoções e prato do dia fáceis de atualizar</li>
+    <li>Carregamento leve para funcionar bem em 4G</li>
+  </ul></div>
+</section>
+
+<section id="sistemas">
+  <h2>Sistemas web</h2>
+  <p>Quando o site não basta, criamos ferramentas que ficam no navegador, sem instalação:</p>
+  <div class="split">
+    <div class="box law"><h3>No jurídico</h3><ul><li>Controle de prazos e audiências</li><li>Cadastro de clientes e documentos</li><li>Geração de contratos e procurações a partir de modelos</li></ul></div>
+    <div class="box food"><h3>No gastronômico</h3><ul><li>Pedidos online e painel da cozinha</li><li>Controle de estoque e fichas técnicas</li><li>Reservas de mesa com confirmação</li></ul></div>
+  </div>
+</section>
+
+<section id="tecnologia">
+  <h2>Tecnologia com IA</h2>
+  <p>Usamos o Claude Code, assistente de programação da Anthropic, para escrever, testar e corrigir o código junto com o desenvolvedor. Na prática, você recebe o trabalho em menos tempo e pode pedir ajustes com rapidez.</p>
+  <pre><span class="c"># Exemplo: como um pedido vira código</span>
+<span class="k">pedido:</span>  "Site para o restaurante Sabor da Casa,
+          com cardápio e botão de WhatsApp"
+<span class="k">entrega:</span> index.html  ·  estilo.css  ·  script.js
+<span class="k">revisão:</span> design, textos e testes no celular</pre>
+  <div class="callout"><b>A IA ajuda, a responsabilidade é humana</b>Todo projeto passa por revisão antes de ir ao ar. Dados de clientes são tratados com cuidado e de acordo com a LGPD.</div>
+</section>
+
+<section id="processo">
+  <h2>Processo de trabalho</h2>
+  <ol class="steps">
+    <li><b>Conversa inicial.</b> Você conta o que precisa pelo WhatsApp e enviamos uma proposta.</li>
+    <li><b>Conteúdo.</b> Reunimos textos, logotipo, fotos e cores.</li>
+    <li><b>Protótipo.</b> Você vê a primeira versão no celular e no computador.</li>
+    <li><b>Ajustes.</b> Corrigimos o que for necessário até você aprovar.</li>
+    <li><b>Publicação.</b> O site vai ao ar e você recebe orientação para atualizar.</li>
+  </ol>
+</section>
+
+<section id="faq">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Uma página única costuma ficar pronta em poucos dias. Sites maiores e sistemas dependem do escopo, e o prazo vem na proposta.</p></details>
+  <details><summary>O site funciona no celular?</summary><p>Sim. Todos os projetos são feitos para telas pequenas primeiro e testados no celular.</p></details>
+  <details><summary>Preciso entender de tecnologia?</summary><p>Não. Cuidamos da parte técnica e explicamos como atualizar textos e fotos, se você quiser fazer isso sozinho.</p></details>
+  <details><summary>Posso pedir mudanças depois?</summary><p>Pode. Oferecemos manutenção para ajustes e melhorias depois da entrega.</p></details>
+  <details><summary>Atendem outros tipos de negócio?</summary><p>Nosso foco é jurídico e gastronômico, mas fale com a gente para avaliar o seu caso.</p></details>
+</section>
+
+<section id="contato">
+  <h2>Contato</h2>
+  <p>Escolha o seu segmento. A mensagem abaixo é preenchida para você e abre direto no WhatsApp.</p>
+  <div class="chips" role="group" aria-label="Segmento">
+    <button class="chip" data-seg="jur" aria-pressed="true">Escritório de advocacia</button>
+    <button class="chip" data-seg="gas" aria-pressed="false">Restaurante ou bar</button>
+    <button class="chip" data-seg="sis" aria-pressed="false">Sistema web</button>
+  </div>
+  <pre id="preview"></pre>
+  <div class="btns"><a class="btn wa" id="waMain" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+  <p style="margin-top:16px;color:var(--muted)">WhatsApp comercial: (21) 99733-2750</p>
+</section>
+
+<footer>© <span id="yr">2026</span> DevWebAI Jurídico e Gastronômico. Sites e sistemas web com IA.</footer>
+</main>
+
+<nav class="toc" aria-label="Nesta página"><h4>Nesta página</h4>
+  <a href="#inicio">Introdução</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#faq">Perguntas</a><a href="#contato">Contato</a>
+</nav>
+</div>
+
+<a class="btn fab wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>
+
+<script>
+(function(){
+  var NUM="5521997332750";
+  var MSG={
+    jur:"Olá! Vi a página da DevWebAI e gostaria de um orçamento de site para o meu escritório de advocacia.",
+    gas:"Olá! Vi a página da DevWebAI e gostaria de um orçamento de site para o meu restaurante.",
+    sis:"Olá! Vi a página da DevWebAI e gostaria de conversar sobre um sistema web sob medida para o meu negócio."
+  };
+  var seg="jur";
+  function link(){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(MSG[seg]);}
+  function update(){
+    document.getElementById("preview").textContent=MSG[seg];
+    document.querySelectorAll(".wa").forEach(function(a){
+      if(a.getAttribute("href")==="#contato")return;
+      a.href=link();
+    });
+  }
+  document.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      seg=c.dataset.seg;
+      document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");});
+      update();
+    });
+  });
+  update();
+
+  var side=document.getElementById("side"),mb=document.getElementById("menuBtn");
+  function closeMenu(){side.classList.remove("open");mb.setAttribute("aria-expanded","false");}
+  mb.addEventListener("click",function(){
+    var o=side.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false");
+  });
+  side.addEventListener("click",function(e){if(e.target.tagName==="A")closeMenu();});
+
+  var links=[].slice.call(document.querySelectorAll("nav.side a"));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
+  function spy(){
+    var y=window.scrollY+120,idx=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i;});
+    links.forEach(function(a,i){a.classList.toggle("on",i===idx);});
+  }
+  window.addEventListener("scroll",spy,{passive:true});spy();
+
+  var root=document.documentElement;
+  document.getElementById("themeBtn").addEventListener("click",function(){
+    var dark=root.dataset.theme?root.dataset.theme==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme=dark?"light":"dark";
+  });
+  document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
