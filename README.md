@@ -23,4 +23,4 @@ Abrir o index.html no navegador. Para ver a versão online: https://eduardoraymo
 
 Link do site Restaurante Poker https://restaurantepoker5prod.julianapro.com/
 
-Link do Site do Painel Administrativo do REstaurante Poker
+Link do Site do Painel Administrativo do REstaurante  Painel https://restaurantepoker5prod.julianapro.com/gestao/entrar/
