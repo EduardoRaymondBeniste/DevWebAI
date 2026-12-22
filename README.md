@@ -20,3 +20,7 @@ Não colocar texto de exemplo (lorem ipsum, "sua empresa aqui") na página.
 Como testar
 
 Abrir o index.html no navegador. Para ver a versão online: https://eduardoraymondbeniste.github.io/DevWebAI/
+
+Link do site Restaurante Poker https://restaurantepoker5prod.julianapro.com/
+
+Link do Site do Painel Administrativo do REstaurante Poker
